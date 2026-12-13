@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this analysis code, please cite it using these metadata."
+type: software
+title: "Analysis code: Spatiotemporal Bayesian and 52-week seasonality analysis of 138,451 private academies across 229 South Korean districts"
+authors:
+  - family-names: "Kim"
+    given-names: "Seongdae"
+    affiliation: "SNU College, Seoul National University"
+    email: "kimsd@snu.ac.kr"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: "MIT"
+repository-code: "https://github.com/Seongdae-Kim-Hongik/korea-shadow-education-academies-weekly-bym2"

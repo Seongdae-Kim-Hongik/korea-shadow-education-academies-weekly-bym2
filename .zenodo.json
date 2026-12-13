@@ -1,0 +1,12 @@
+{
+  "title": "Analysis code: Spatiotemporal Bayesian and 52-week seasonality analysis of 138,451 private academies across 229 South Korean districts",
+  "description": "Analysis code (NEIS Open API collection, school-age offset BYM2+RW1, cyclic RW2 52-week seasonality, sensitivity suite, and GIS figure scripts). Code only; no raw data included.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Kim, Seongdae",
+      "affiliation": "SNU College, Seoul National University"
+    }
+  ]
+}
