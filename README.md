@@ -34,8 +34,14 @@ export OPEN_API_KEY="your_official_open_api_key"
 - `scripts/24_audit_data_quality_all4.py`
 - `scripts/25_make_exceedance_maps_P3_P4.py`
 - `scripts/33_run_playbook17_33_highway_sens_P1_P4.R`
+- `scripts/34_prepare_full_weekyear_and_reading_room_seats.py`
 
 ## Version 1.1.0
 - Openings dated in ISO week 53 are excluded from the weekly profile.
 - School-age denominator results are written as the main yearly series.
 - Figure scripts updated.
+
+## Version 1.2.0
+- Script 34 builds week-by-year counts from all records and reading-room seats.
+- The period-shift test uses all records; a capacity model without reading-room seats is added.
+

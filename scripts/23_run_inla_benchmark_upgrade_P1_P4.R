@@ -1038,3 +1038,24 @@ write.csv(data.frame(year=2012:2025, rr_med=round(exp(ry$`0.5quant`),3), rr_low=
 diagx <- function(f,n,nm) data.frame(model=nm, n=n, waic=round(f$waic$waic,1), cpo_fail=sum(f$cpo$failure>0,na.rm=TRUE), phi=if(any(grepl("Phi",rownames(f$summary.hyperpar)))) round(f$summary.hyperpar[grep("Phi",rownames(f$summary.hyperpar))[1],"mean"],3) else NA)
 write.csv(rbind(diagx(m4a_main,nrow(d4a),"M4A"), diagx(m4b_sa,nrow(d4b),"M4B"), diagx(m4c_sa,nrow(dy),"M4C"), diagx(m4d,52,"M4D")), file.path(P4_OUT,"Diag_main.csv"), row.names=FALSE)
 write.csv(bind_rows(extract_fe(m4a_main,"M4A","Ratio"), extract_fe(inla(update(f_4a_main,.~.+z_road_nc),family="gaussian",data=d4a,control.compute=cc,safe=TRUE),"M4A_NC","Ratio")), file.path(P4_OUT,"Table2A_tuition.csv"), row.names=FALSE)
+
+# ---- period test on all records, and capacity without reading-room seats (run script 34 first) ----
+suppressMessages(library(MASS))
+w <- read.csv(file.path(P4_OUT, "weekyear_full.csv")); w$post <- as.integer(w$iso_year>=2020); th <- 2*pi*w$iso_week/52
+w$s1<-sin(th); w$c1<-cos(th); w$s2<-sin(2*th); w$c2<-cos(2*th); w$yr_f<-factor(w$iso_year)
+cat(nrow(w), sum(w$cnt), "\n")
+a <- glm.nb(cnt ~ yr_f+s1+c1+s2+c2, data=w); b <- glm.nb(cnt ~ yr_f+(s1+c1+s2+c2)*post, data=w)
+x <- anova(a,b); print(x)
+f <- file.path(P4_OUT, "TableS6_P4_Seasonality_Formal_NullTests.csv"); s <- read.csv(f)
+i <- grep("^Pre-COVID", s$test); s$observed_stat[i] <- round(x$`LR stat.`[2],2); s$p_value[i] <- signif(x$`Pr(Chi)`[2],4)
+write.csv(s, f, row.names=FALSE)
+
+d4nr <- d4b
+rs <- read.csv(file.path(P4_OUT, "reading_seats.csv"))
+v <- rs$rr_seats[match(as.character(d4nr$sig_cd), as.character(rs$sig_cd))]; v[is.na(v)] <- 0
+cat("matched reading seats", sum(v), "\n")
+d4nr$cap_int <- d4nr$cap_int - as.integer(round(v))
+d4nr$E_cap_sa <- d4nr$E_cap_sa * sum(d4nr$cap_int)/sum(d4nr$cap_int + as.integer(round(v)))
+m4b_nr <- inla(f_4b_main, family="nbinomial", E=E_cap_sa, data=d4nr, control.compute=cc, safe=TRUE)
+write.csv(extract_fe(m4b_nr,"M4B_no_reading_rooms","IRR"), file.path(P4_OUT, "Sens_noReadingRooms.csv"), row.names=FALSE)
+print(extract_fe(m4b_nr,"nr","IRR"))

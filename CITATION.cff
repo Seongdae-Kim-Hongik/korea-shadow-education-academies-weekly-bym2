@@ -7,7 +7,7 @@ authors:
     given-names: "Seongdae"
     affiliation: "SNU College, Seoul National University"
     email: "kimsd@snu.ac.kr"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-25"
 license: "MIT"
 repository-code: "https://github.com/Seongdae-Kim-Hongik/korea-shadow-education-academies-weekly-bym2"
