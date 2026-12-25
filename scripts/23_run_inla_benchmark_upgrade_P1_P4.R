@@ -1025,3 +1025,16 @@ cat("\n=== PAPER 4 5-FOLD CV & REPEATABILITY ===\n")
 print(p4_cv_tbl)
 }
 cat("\n=== REQUESTED BENCHMARK UPGRADE COMPLETE! ===\n")
+
+# ---- corrected weekly profile and yearly curve ----
+m4d <- inla(open_total ~ 1 + f(iso_week, model="rw2", cyclic=TRUE, scale.model=TRUE, hyper=pc_prec_main),
+            family="nbinomial", E=rep(mean(wk$open_total), nrow(wk)), data=wk, control.compute=cc, safe=TRUE)
+r <- m4d$summary.random$iso_week
+write.csv(data.frame(iso_week=1:52, obs_total=wk$open_total, rr_med=round(exp(r$`0.5quant`),3), rr_low=round(exp(r$`0.025quant`),3), rr_high=round(exp(r$`0.975quant`),3)),
+          file.path(P4_OUT,"Table5_P4_INLA_52Week_Cyclic_Seasonality.csv"), row.names=FALSE)
+ry <- m4c_sa$summary.random$year_id
+write.csv(data.frame(year=2012:2025, rr_med=round(exp(ry$`0.5quant`),3), rr_low=round(exp(ry$`0.025quant`),3), rr_high=round(exp(ry$`0.975quant`),3)),
+          file.path(P4_OUT,"Table4_P4_RW1_SchoolAge.csv"), row.names=FALSE)
+diagx <- function(f,n,nm) data.frame(model=nm, n=n, waic=round(f$waic$waic,1), cpo_fail=sum(f$cpo$failure>0,na.rm=TRUE), phi=if(any(grepl("Phi",rownames(f$summary.hyperpar)))) round(f$summary.hyperpar[grep("Phi",rownames(f$summary.hyperpar))[1],"mean"],3) else NA)
+write.csv(rbind(diagx(m4a_main,nrow(d4a),"M4A"), diagx(m4b_sa,nrow(d4b),"M4B"), diagx(m4c_sa,nrow(dy),"M4C"), diagx(m4d,52,"M4D")), file.path(P4_OUT,"Diag_main.csv"), row.names=FALSE)
+write.csv(bind_rows(extract_fe(m4a_main,"M4A","Ratio"), extract_fe(inla(update(f_4a_main,.~.+z_road_nc),family="gaussian",data=d4a,control.compute=cc,safe=TRUE),"M4A_NC","Ratio")), file.path(P4_OUT,"Table2A_tuition.csv"), row.names=FALSE)

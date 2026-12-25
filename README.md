@@ -8,11 +8,10 @@ This repository provides the **analysis and visualization code only** for reprod
 - **Author**: Seongdae Kim (Assistant Research Professor, SNU College, Seoul National University)
 - **Contact**: kimsd@snu.ac.kr
 - **License**: MIT
-- **Zenodo Archive DOI**: [10.5281/zenodo.25156629](https://doi.org/10.5281/zenodo.25156629)
+- **Zenodo Archive DOI**: [10.5281/zenodo.25156628](https://doi.org/10.5281/zenodo.25156628) (all versions)
 
 ## Data Policy (Code Only)
 In accordance with reproducibility and data-redistribution best practices, **no raw data, merged panels, result tables, or manuscript text** are included in this repository. All underlying administrative statistics are publicly obtainable from official South Korean government portals:
-- Higher Education in Korea (AcademyInfo, `academyinfo.go.kr`)
 - School Information Disclosure (SchoolInfo, `schoolinfo.go.kr`)
 - Korean Statistical Information Service (KOSIS, `kosis.kr`)
 - NEIS Open Education Data Portal (`open.neis.go.kr`)
@@ -35,3 +34,8 @@ export OPEN_API_KEY="your_official_open_api_key"
 - `scripts/24_audit_data_quality_all4.py`
 - `scripts/25_make_exceedance_maps_P3_P4.py`
 - `scripts/33_run_playbook17_33_highway_sens_P1_P4.R`
+
+## Version 1.1.0
+- Openings dated in ISO week 53 are excluded from the weekly profile.
+- School-age denominator results are written as the main yearly series.
+- Figure scripts updated.

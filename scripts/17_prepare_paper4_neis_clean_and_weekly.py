@@ -182,7 +182,9 @@ grid.to_csv(os.path.join(P4, "01_결과표", "P4_229District_Year_Openings_2012_
 
 # 3. 52-Week Seasonal Profile (2015-2025) — Academic Calendar Peak-to-Trough!
 m_w = m_ok[(m_ok["estbl_dt"] >= "2015-01-01") & (m_ok["estbl_dt"] <= "2025-12-31")].copy()
-m_w["iso_week"] = m_w["estbl_dt"].dt.isocalendar().week.astype(int).clip(upper=52)
+m_w["iso_week"] = m_w["estbl_dt"].dt.isocalendar().week.astype(int)
+# ISO week 53 exists only in some years, so it is left out of the weekly profile
+m_w = m_w[m_w["iso_week"] <= 52]
 m_w["month"] = m_w["estbl_dt"].dt.month.astype(int)
 wk_seas = m_w.groupby("iso_week", as_index=False).agg(
     open_total=("ACA_ASNUM", "count"),
